@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test Guard Your Heart for Android</title>
 <meta name="description" content="Help test Guard Your Heart, a free Christian blocker for websites and apps, before it is published on Google Play.">
+<meta property="og:title" content="Help test Guard Your Heart">
+<meta property="og:description" content="A free Christian app for Android that blocks harmful websites and apps and shows a Bible verse instead. 12 testers needed for 14 days.">
+<meta property="og:image" content="https://elmondino.github.io/guard-your-heart-privacy/share.png">
+<meta property="og:url" content="https://elmondino.github.io/guard-your-heart-privacy/testers.html">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 body{margin:0;background:#f7fbf9;color:#0b2420;font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:680px;margin:0 auto;padding:48px 24px 80px}
@@ -20,6 +25,13 @@ blockquote{margin:0 0 24px;padding:0 0 0 18px;border-left:3px solid #0e6655;font
 .go:hover,.go:focus-visible{background:#0b5245}
 .soon{display:inline-block;margin:6px 0 0;padding:10px 16px;border-radius:10px;background:#e4f2ec;color:#3b534b}
 a{color:#0e6655}
+.go.alt{background:#fff;color:#0e6655;border:2px solid #0e6655;padding:10px 20px}
+.share{background:#e4f2ec;border-radius:12px;padding:18px 20px;margin:0 0 28px}
+.share h2{margin:0 0 6px;font-size:20px}
+.share .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.share button{font:inherit;font-weight:600;cursor:pointer;padding:12px 22px;border-radius:10px;border:0;background:#0e6655;color:#fff}
+.share img{display:block;width:180px;height:180px;margin:14px 0 0;background:#fff;border-radius:8px}
+#copied{color:#0e6655;font-weight:600}
 </style>
 </head>
 <body>
@@ -27,6 +39,12 @@ a{color:#0e6655}
 <h1>Help test Guard Your Heart</h1>
 <p>Guard Your Heart is a free Christian app that helps you stay away from harmful websites and apps. When you open something you chose to avoid, it shows a Bible verse instead. It also has habits, like reading a Bible chapter before your apps in the morning, and keeping the Sabbath.</p>
 <p>Before Google lets us publish it, <strong>at least 12 people need to test it for 14 days</strong>. Thank you for helping!</p>
+<div class="share">
+<h2>Know someone with an Android phone?</h2>
+<p>Send them this page.</p>
+<div class="row"><button id="share" type="button">Share this page</button><a class="go alt" href="https://wa.me/?text=Could%20you%20help%20test%20a%20free%20Christian%20app%20for%20Android%3F%20It%20takes%205%20minutes%3A%20https%3A%2F%2Felmondino.github.io%2Fguard-your-heart-privacy%2Ftesters.html">WhatsApp</a><span id="copied" hidden>Link copied</span></div>
+<img src="testers-qr.svg" alt="QR code that opens this page">
+</div>
 <blockquote>“The two [are] better than the one, in that they have a good reward by their labor.”<br>Ecclesiastes 4:9 (Literal Standard Version)</blockquote>
 
 <h2>What you need</h2>
@@ -45,8 +63,11 @@ a{color:#0e6655}
 </div>
 <div class="step">
 <h2>2. Get the app</h2>
-<p>On your phone, open the testing link, tap <strong>Become a tester</strong>, then <strong>Download it on Google Play</strong>, then <strong>Install</strong>. If the Play Store says the app is not found, wait an hour and try again.</p>
-<p id="play"><span class="soon">The link will appear here soon</span></p>
+<p>After joining the group, open this on your phone and tap <strong>Become a tester</strong>:</p>
+<p id="play"><a class="go" href="https://play.google.com/apps/testing/org.guardyourheart.app">Become a tester</a></p>
+<p>Then install the app from Google Play:</p>
+<p><a class="go alt" href="https://play.google.com/store/apps/details?id=org.guardyourheart.app">Install from Google Play</a></p>
+<p>If Google Play says the app is not found, check you joined the group with the same Google account as on your phone, wait a few minutes and try again.</p>
 </div>
 <div class="step">
 <h2>3. Turn it on</h2>
@@ -62,5 +83,13 @@ a{color:#0e6655}
 <p>After the test you can keep using the app, and it updates by itself when it is published. To stop, uninstall it and leave the test on its Play Store testing page.</p>
 <p>How the app handles your information: <a href="./">privacy policy</a>.</p>
 </main>
+<script>
+const url='https://elmondino.github.io/guard-your-heart-privacy/testers.html';
+document.getElementById('share').onclick=async()=>{
+  const text='Could you help test a free Christian app for Android? It takes 5 minutes.';
+  if(navigator.share){try{await navigator.share({title:'Help test Guard Your Heart',text,url});}catch(e){} return;}
+  try{await navigator.clipboard.writeText(url);document.getElementById('copied').hidden=false;}catch(e){prompt('Copy this link:',url);}
+};
+</script>
 </body>
 </html>
